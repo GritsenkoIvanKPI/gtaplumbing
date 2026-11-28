@@ -1,0 +1,14 @@
+{
+  "name": "GTA Plumbing Service",
+  "short_name": "GTA Plumbing",
+  "description": "Plumbers for homes, condos and commercial properties across Toronto and the GTA. Emergency calls answered 24/7.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#030b17",
+  "theme_color": "#030b17",
+  "icons": [
+    { "src": "/assets/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/assets/brand/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

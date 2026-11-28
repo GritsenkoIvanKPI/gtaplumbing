@@ -1,0 +1,20 @@
+# dependencies and local tooling output
+node_modules/
+temporary screenshots/
+.vercel/
+*.log
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Client source materials (brief, price list, business cards, design references, raw AI images).
+# Kept out of Git so they are never exposed if the repository is public.
+# Delete these lines if you want them versioned in a PRIVATE repository.
+*.docx
+ref.png
+ref2.png
+GTA_Plumbing_Service_Business_Card_*.png
+assets/img/raw/

@@ -1,0 +1,13 @@
+{
+  "name": "gta-plumbing-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GTA Plumbing Service — single-page website (Toronto & GTA).",
+  "scripts": {
+    "start": "node serve.mjs",
+    "screenshot": "node screenshot.mjs http://localhost:3007"
+  },
+  "devDependencies": {
+    "puppeteer": "^25.2.1"
+  }
+}

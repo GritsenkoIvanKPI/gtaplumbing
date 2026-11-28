@@ -1,0 +1,23 @@
+# Only the website itself is deployed. Everything below stays in the repo but is not published.
+
+# dev tooling (Puppeteer would otherwise be installed on every deploy)
+node_modules
+package.json
+package-lock.json
+serve.mjs
+screenshot.mjs
+tools
+temporary screenshots
+
+# client source materials and working notes
+*.docx
+ref.png
+ref2.png
+GTA_Plumbing_Service_Business_Card_*.png
+assets/img/raw
+CLAUDE.md
+CLIENT_BRIEF.md
+GEMINI_IMAGE_GENERATION.md
+SKILL.md
+SKILL canvas.md
+README.md
