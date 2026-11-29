@@ -346,6 +346,61 @@
   .faq details[open] .pm svg { transform: rotate(45deg); }
   .faq details[open] .answer { animation: fadeUp .5s var(--ease-out) both; }
 
+  /* ---------- portfolio ---------- */
+  .pf-chips { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding: .25rem 1.25rem; scroll-padding-inline: 1.25rem; }
+  .pf-chips::-webkit-scrollbar { display: none; }
+  @media (min-width: 768px) { .pf-chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+  .pf-chip { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; font-family: Onest, sans-serif; font-size: .9rem; font-weight: 600; color: #c9d5e4; background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; transition: transform .4s var(--ease-spring); }
+  .pf-chip:hover { color: #fff; transform: translateY(-1px); }
+  .pf-chip:active { transform: scale(.96); }
+  .pf-chip:focus-visible { outline: 2px solid #38b2ec; outline-offset: 2px; }
+  .pf-chip[aria-pressed="true"] { color: #fff; background: #0078c8; box-shadow: 0 8px 20px -10px rgba(0,146,217,.9); }
+  .pf-count { font-size: .75rem; font-weight: 600; opacity: .6; }
+  .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
+  @media (min-width: 640px) { .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
+  @media (min-width: 1024px) { .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .pf-item[hidden] { display: none; }
+  .pf-item.pf-in { animation: fadeUp .5s var(--ease-out) both; }
+  .pf-tile { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 1.1rem; overflow: hidden; background: #0a1e38; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px -24px rgba(0,0,0,.8); cursor: zoom-in; isolation: isolate; text-align: left; }
+  .pf-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease-out); }
+  .pf-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(3,11,23,.88) 0%, rgba(3,11,23,.35) 32%, transparent 55%); pointer-events: none; }
+  .pf-tile:hover img { transform: scale(1.05); }
+  .pf-tile:active { transform: scale(.985); }
+  .pf-tile:focus-visible { outline: 2px solid #38b2ec; outline-offset: 3px; }
+  .pf-cap { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: .75rem .8rem .8rem; }
+  @media (min-width: 640px) { .pf-cap { padding: 1rem 1.1rem 1.05rem; } }
+  .pf-cat { display: block; font-size: .75rem; font-weight: 600; color: #7fcdf3; }
+  .pf-title { display: block; margin-top: .15rem; font-family: Onest, sans-serif; font-weight: 600; font-size: .82rem; line-height: 1.3; letter-spacing: -0.01em; color: #fff; }
+  @media (min-width: 640px) { .pf-title { font-size: .98rem; } }
+  .pf-zoom { position: absolute; z-index: 1; top: .6rem; right: .6rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 999px; color: #fff; background: rgba(3,11,23,.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; transform: scale(.85); transition: opacity .3s ease, transform .4s var(--ease-spring); }
+  .pf-tile:hover .pf-zoom, .pf-tile:focus-visible .pf-zoom { opacity: 1; transform: none; }
+  @media (hover: none) { .pf-zoom { display: none; } }
+  /* viewer */
+  .pf-box { width: 100%; max-width: 100%; height: 100dvh; max-height: 100dvh; margin: 0; padding: 0; border: 0; background: rgba(3,11,23,.97); color: #fff; overflow: hidden; opacity: 0; transition: opacity .3s ease; }
+  .pf-box[open].is-shown { opacity: 1; }
+  .pf-box::backdrop { background: transparent; }
+  .pf-box-top { position: absolute; z-index: 2; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; padding: max(.75rem, env(safe-area-inset-top)) 1rem .75rem 1.25rem; }
+  .pf-counter { font-family: Onest, sans-serif; font-size: .9rem; font-weight: 600; color: #a3b2c7; font-variant-numeric: tabular-nums; }
+  .pf-btn { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; color: #fff; background: rgba(255,255,255,.08); box-shadow: 0 0 0 1px rgba(255,255,255,.14) inset; transition: transform .4s var(--ease-spring); }
+  .pf-btn:hover { transform: scale(1.06); }
+  .pf-btn:active { transform: scale(.92); }
+  .pf-btn:focus-visible { outline: 2px solid #38b2ec; outline-offset: 2px; }
+  .pf-stage { position: absolute; inset: 4.5rem .75rem var(--pf-bottom, 9.25rem); margin: 0; display: flex; align-items: center; justify-content: center; touch-action: pan-y; }
+  @media (min-width: 768px) { .pf-stage { inset: 4.5rem 5.5rem var(--pf-bottom, 6.5rem); } }
+  .pf-stage img { min-width: 0; min-height: 0; }
+  .pf-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: .9rem; box-shadow: 0 30px 80px -30px rgba(0,0,0,.9); transition: opacity .25s ease, transform .35s var(--ease-out); }
+  .pf-stage img.is-swapping { opacity: 0; transform: scale(.98); }
+  .pf-nav { position: absolute; z-index: 2; top: 50%; margin-top: -1.375rem; }
+  .pf-prev { left: 1.25rem; } .pf-next { right: 1.25rem; }
+  @media (max-width: 767px) { .pf-nav { top: auto; bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 4.25rem); margin: 0; } .pf-prev { left: auto; right: 4.5rem; } .pf-next { right: 1rem; } }
+  .pf-box-bottom { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: .75rem; padding: 0 1rem max(1rem, env(safe-area-inset-bottom)) 1.25rem; }
+  @media (min-width: 768px) { .pf-box-bottom { flex-direction: row; align-items: center; justify-content: space-between; padding: 0 1.5rem 1.5rem; } }
+  .pf-box-bottom .pf-cat { font-size: .78rem; }
+  .pf-box-title { margin-top: .15rem; font-family: Onest, sans-serif; font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; padding-right: 7rem; }
+  @media (min-width: 768px) { .pf-box-title { font-size: 1.2rem; padding-right: 0; } }
+  .pf-cta { height: 3.25rem; padding: 0 1.5rem; font-size: 1rem; }
+  @media (max-width: 767px) { .pf-cta { width: 100%; } }
+
   /* ---------- service pop-up ---------- */
   .svc-modal { width: min(34rem, calc(100% - 1.5rem)); max-height: calc(100dvh - 1.5rem); margin: auto; padding: 0; border: 0; border-radius: 1.75rem; background: #fff; color: #0b1628; overflow: auto; overscroll-behavior: contain; box-shadow: 0 40px 80px -24px rgba(2,20,40,.55), 0 12px 28px -12px rgba(2,40,72,.35); opacity: 0; transform: translateY(24px) scale(.97); transition: opacity .3s ease, transform .5s var(--ease-spring); }
   .svc-modal[open].is-shown { opacity: 1; transform: none; }
@@ -746,19 +801,41 @@
         <h2 class="h-lg text-white text-[1.95rem] min-[360px]:text-[2.25rem] sm:text-[3.3rem] lg:text-[3.6rem]">Real work, <span class="accent accent-light">real&nbsp;homes.</span></h2>
       </div>
       <p class="reveal [--d:.1s] text-[#b7c4d6] text-[1.08rem] max-w-[34rem] lg:justify-self-end">
-        A look at recent jobs across the GTA, from single-fixture repairs to full bathroom renovations and condominium building service.
+        Photos from our recent jobs across the GTA, from single-fixture repairs to full bathroom renovations and commercial work. Tap any photo to see it full size.
       </p>
     </div>
 
-    <!-- TODO (client): replace each .ph frame with a real project photo: <img src="..." alt="..."> -->
-    <div class="mt-14 grid grid-cols-2 lg:grid-cols-4 auto-rows-[9rem] sm:auto-rows-[14rem] gap-3 sm:gap-4">
-      <div class="ph reveal col-span-2 row-span-2" aria-hidden="true"></div>
-      <div class="ph reveal [--d:.05s]" aria-hidden="true"></div>
-      <div class="ph reveal [--d:.1s] row-span-2" aria-hidden="true"></div>
-      <div class="ph reveal [--d:.15s]" aria-hidden="true"></div>
-      <div class="ph reveal hidden sm:block" aria-hidden="true"></div>
-      <div class="ph reveal [--d:.05s] hidden sm:block col-span-2 lg:col-span-1" aria-hidden="true"></div>
-      <div class="ph reveal [--d:.1s] hidden sm:block col-span-2" aria-hidden="true"></div>
+    <!-- portfolio: real job photos (assets/projects). Add a photo = add one <li> (thumbnail -sm.webp + full .webp). -->
+    <div class="mt-12 pf-chips" role="group" aria-label="Filter projects">
+        <button type="button" class="pf-chip" data-pf-filter="all" aria-pressed="true">All <span class="pf-count">18</span></button>
+        <button type="button" class="pf-chip" data-pf-filter="bath" aria-pressed="false">Bathrooms <span class="pf-count">7</span></button>
+        <button type="button" class="pf-chip" data-pf-filter="kitchen" aria-pressed="false">Kitchens <span class="pf-count">4</span></button>
+        <button type="button" class="pf-chip" data-pf-filter="pipes" aria-pressed="false">Pipes &amp; valves <span class="pf-count">3</span></button>
+        <button type="button" class="pf-chip" data-pf-filter="heat" aria-pressed="false">Water heaters &amp; boilers <span class="pf-count">2</span></button>
+        <button type="button" class="pf-chip" data-pf-filter="comm" aria-pressed="false">Commercial <span class="pf-count">2</span></button>
+    </div>
+    <ul class="mt-6 pf-grid" data-pf-grid>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="0" aria-label="View photo: Full bathroom: vanity, toilet and tub"><img src="assets/projects/bathroom-full-renovation-sm.webp" data-full="assets/projects/bathroom-full-renovation.webp" alt="Full bathroom: vanity, toilet and tub" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">Full bathroom: vanity, toilet and tub</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="kitchen"><button type="button" class="pf-tile" data-pf-open="1" aria-label="View photo: Kitchen sink and dishwasher"><img src="assets/projects/kitchen-full-install-sm.webp" data-full="assets/projects/kitchen-full-install.webp" alt="Kitchen sink and dishwasher" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Kitchens</span><span class="pf-title">Kitchen sink and dishwasher</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="heat"><button type="button" class="pf-tile" data-pf-open="2" aria-label="View photo: Combi boiler, copper piping"><img src="assets/projects/boiler-copper-manifold-sm.webp" data-full="assets/projects/boiler-copper-manifold.webp" alt="Combi boiler, copper piping" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Water heaters &amp; boilers</span><span class="pf-title">Combi boiler, copper piping</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="3" aria-label="View photo: Glass shower with tiled floor and drain"><img src="assets/projects/bathroom-glass-shower-sm.webp" data-full="assets/projects/bathroom-glass-shower.webp" alt="Glass shower with tiled floor and drain" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">Glass shower with tiled floor and drain</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="kitchen"><button type="button" class="pf-tile" data-pf-open="4" aria-label="View photo: Brass drain for a double sink"><img src="assets/projects/kitchen-brass-drain-sm.webp" data-full="assets/projects/kitchen-brass-drain.webp" alt="Brass drain for a double sink" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Kitchens</span><span class="pf-title">Brass drain for a double sink</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="pipes"><button type="button" class="pf-tile" data-pf-open="5" aria-label="View photo: Shut-off valves replaced inside the wall"><img src="assets/projects/shutoff-valves-copper-sm.webp" data-full="assets/projects/shutoff-valves-copper.webp" alt="Shut-off valves replaced inside the wall" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Pipes &amp; valves</span><span class="pf-title">Shut-off valves replaced inside the wall</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="6" aria-label="View photo: Bathtub, marble-look walls"><img src="assets/projects/bathroom-marble-tub-surround-sm.webp" data-full="assets/projects/bathroom-marble-tub-surround.webp" alt="Bathtub, marble-look walls" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">Bathtub, marble-look walls</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="heat"><button type="button" class="pf-tile" data-pf-open="7" aria-label="View photo: Water heater installation"><img src="assets/projects/water-heater-install-sm.webp" data-full="assets/projects/water-heater-install.webp" alt="Water heater installation" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Water heaters &amp; boilers</span><span class="pf-title">Water heater installation</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="8" aria-label="View photo: New vanity sink and faucet"><img src="assets/projects/bathroom-vanity-faucet-sm.webp" data-full="assets/projects/bathroom-vanity-faucet.webp" alt="New vanity sink and faucet" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">New vanity sink and faucet</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="comm"><button type="button" class="pf-tile" data-pf-open="9" aria-label="View photo: Commercial unit: underground drain work"><img src="assets/projects/commercial-underground-drains-sm.webp" data-full="assets/projects/commercial-underground-drains.webp" alt="Commercial unit: underground drain work" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Commercial</span><span class="pf-title">Commercial unit: underground drain work</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="kitchen"><button type="button" class="pf-tile" data-pf-open="10" aria-label="View photo: Double sink and faucet installation"><img src="assets/projects/kitchen-double-sink-sm.webp" data-full="assets/projects/kitchen-double-sink.webp" alt="Double sink and faucet installation" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Kitchens</span><span class="pf-title">Double sink and faucet installation</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="pipes"><button type="button" class="pf-tile" data-pf-open="11" aria-label="View photo: Copper rough-in for a bathroom"><img src="assets/projects/copper-rough-in-sm.webp" data-full="assets/projects/copper-rough-in.webp" alt="Copper rough-in for a bathroom" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Pipes &amp; valves</span><span class="pf-title">Copper rough-in for a bathroom</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="12" aria-label="View photo: Bathroom fit-out, final stage"><img src="assets/projects/bathroom-vanity-toilet-tub-sm.webp" data-full="assets/projects/bathroom-vanity-toilet-tub.webp" alt="Bathroom fit-out, final stage" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">Bathroom fit-out, final stage</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="pipes"><button type="button" class="pf-tile" data-pf-open="13" aria-label="View photo: Water meter and main line piping"><img src="assets/projects/water-meter-piping-sm.webp" data-full="assets/projects/water-meter-piping.webp" alt="Water meter and main line piping" loading="lazy" decoding="async" width="640" height="480"><span class="pf-cap"><span class="pf-cat">Pipes &amp; valves</span><span class="pf-title">Water meter and main line piping</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="kitchen"><button type="button" class="pf-tile" data-pf-open="14" aria-label="View photo: Kitchen faucet replacement"><img src="assets/projects/kitchen-faucet-sink-sm.webp" data-full="assets/projects/kitchen-faucet-sink.webp" alt="Kitchen faucet replacement" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Kitchens</span><span class="pf-title">Kitchen faucet replacement</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="15" aria-label="View photo: Bathtub installation before tiling"><img src="assets/projects/bathroom-tub-rough-in-sm.webp" data-full="assets/projects/bathroom-tub-rough-in.webp" alt="Bathtub installation before tiling" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">Bathtub installation before tiling</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="comm"><button type="button" class="pf-tile" data-pf-open="16" aria-label="View photo: Trenching for new floor drains"><img src="assets/projects/commercial-trenching-sm.webp" data-full="assets/projects/commercial-trenching.webp" alt="Trenching for new floor drains" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Commercial</span><span class="pf-title">Trenching for new floor drains</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+      <li class="pf-item" data-cat="bath"><button type="button" class="pf-tile" data-pf-open="17" aria-label="View photo: Compact condo bathroom"><img src="assets/projects/bathroom-condo-suite-sm.webp" data-full="assets/projects/bathroom-condo-suite.webp" alt="Compact condo bathroom" loading="lazy" decoding="async" width="480" height="640"><span class="pf-cap"><span class="pf-cat">Bathrooms</span><span class="pf-title">Compact condo bathroom</span></span><span class="pf-zoom" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span></button></li>
+    </ul>
+    <div class="mt-8 flex justify-center">
+      <button type="button" class="btn btn-ghost h-[3.25rem] px-7 text-[1rem]" data-pf-more>Show all projects</button>
     </div>
   </div>
 </section>
@@ -1218,6 +1295,26 @@
 </section>
 </main>
 
+<!-- portfolio viewer -->
+<dialog class="pf-box" aria-label="Project photo" data-pf-box>
+  <div class="pf-box-top">
+    <span class="pf-counter" data-pf-counter></span>
+    <button type="button" class="pf-btn" aria-label="Close" data-pf-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <figure class="pf-stage" data-pf-stage>
+    <img src="" alt="" data-pf-img>
+  </figure>
+  <button type="button" class="pf-btn pf-nav pf-prev" aria-label="Previous photo" data-pf-prev><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+  <button type="button" class="pf-btn pf-nav pf-next" aria-label="Next photo" data-pf-next><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button>
+  <div class="pf-box-bottom">
+    <div class="min-w-0">
+      <p class="pf-cat" data-pf-cat></p>
+      <p class="pf-box-title" data-pf-title></p>
+    </div>
+    <a href="#request" class="btn btn-primary pf-cta" data-pf-cta>Get a quote for similar work</a>
+  </div>
+</dialog>
+
 <!-- price pop-up: one general form, filled from the clicked price-list row -->
 <dialog class="svc-modal" aria-labelledby="price-modal-title" data-price-modal>
   <button type="button" class="close close-light" aria-label="Close" data-price-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -1577,6 +1674,72 @@
     quickOk.classList.remove('opacity-0', 'pointer-events-none');
     setTimeout(() => { if (modal.open) closeModal(); }, 2600);
   });
+
+  /* ---------------- portfolio: filter, show more, viewer ---------------- */
+  {
+    const grid = $('[data-pf-grid]'), items = $$('.pf-item', grid), more = $('[data-pf-more]');
+    let filter = 'all', expanded = false;
+    const limit = () => matchMedia('(min-width: 1024px)').matches ? 8 : 6;
+    const matches = () => items.filter(li => filter === 'all' || li.dataset.cat === filter);
+    function layout(animate) {
+      const list = matches(), cap = expanded ? Infinity : limit();
+      items.forEach(li => { li.hidden = true; li.classList.remove('pf-in'); });
+      list.forEach((li, i) => { if (i < cap) { li.hidden = false; if (animate) { li.style.animationDelay = Math.min(i, 8) * 40 + 'ms'; li.classList.add('pf-in'); } } });
+      more.hidden = list.length <= cap;
+      more.textContent = `Show all ${list.length} projects`;
+    }
+    $$('[data-pf-filter]').forEach(b => b.addEventListener('click', () => {
+      filter = b.dataset.pfFilter; expanded = false;
+      $$('[data-pf-filter]').forEach(x => x.setAttribute('aria-pressed', x === b));
+      layout(true);
+    }));
+    more.addEventListener('click', () => { expanded = true; layout(true); });
+    let lastW = innerWidth;
+    addEventListener('resize', () => { if (Math.abs(innerWidth - lastW) > 50) { lastW = innerWidth; if (!expanded) layout(false); } });
+    layout(false);
+
+    const box = $('[data-pf-box]'), img = $('[data-pf-img]'), stage = $('[data-pf-stage]');
+    let seq = [], at = 0;
+    function show(i, dir) {
+      at = (i + seq.length) % seq.length;
+      const t = $('img', seq[at]), li = seq[at].closest('.pf-item');
+      const go = () => {
+        img.src = t.dataset.full; img.alt = t.alt;
+        $('[data-pf-title]', box).textContent = t.alt;
+        $('[data-pf-cat]', box).textContent = $('.pf-cat', li).textContent;
+        $('[data-pf-counter]', box).textContent = `${at + 1} / ${seq.length}`;
+        img.classList.remove('is-swapping');
+        // keep the photo clear of the caption block, whatever its height on this screen
+        box.style.setProperty('--pf-bottom', (innerHeight - $('.pf-box-bottom', box).getBoundingClientRect().top + 12) + 'px');
+        [1, -1].forEach(d => { const n = seq[(at + d + seq.length) % seq.length]; if (n) new Image().src = $('img', n).dataset.full; });
+      };
+      if (dir) { img.classList.add('is-swapping'); setTimeout(go, 160); } else go();
+    }
+    const closeBox = () => { box.classList.remove('is-shown'); document.documentElement.classList.remove('modal-open'); setTimeout(() => box.open && box.close(), 300); };
+    grid.addEventListener('click', e => {
+      const b = e.target.closest('[data-pf-open]'); if (!b) return;
+      seq = matches().map(li => $('.pf-tile', li));          // browse everything in the current filter, not only what is shown
+      box.showModal(); document.documentElement.classList.add('modal-open');
+      show(seq.indexOf(b));
+      requestAnimationFrame(() => box.classList.add('is-shown'));
+      $('[data-pf-close]', box).focus({ preventScroll: true });
+    });
+    $('[data-pf-prev]').addEventListener('click', () => show(at - 1, -1));
+    $('[data-pf-next]').addEventListener('click', () => show(at + 1, 1));
+    $('[data-pf-close]').addEventListener('click', closeBox);
+    $('[data-pf-cta]').addEventListener('click', closeBox);
+    box.addEventListener('cancel', e => { e.preventDefault(); closeBox(); });
+    box.addEventListener('click', e => { if (e.target === box || e.target === stage) closeBox(); });
+    box.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') show(at - 1, -1); if (e.key === 'ArrowRight') show(at + 1, 1); });
+    let x0 = null, y0 = 0;
+    stage.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(at + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+      else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) closeBox();   // swipe down to close
+    });
+  }
 
   /* ---------------- price pop-up ---------------- */
   const pModal = $('[data-price-modal]'), pForm = $('[data-price-form]'), pOk = $('[data-pm-success]');

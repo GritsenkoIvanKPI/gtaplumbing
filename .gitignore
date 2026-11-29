@@ -23,3 +23,6 @@ assets/img/raw/
 *.crdownload
 *.part
 *.zip
+
+# raw job photos/videos (the selected ones live, optimised, in assets/projects)
+Гта/
