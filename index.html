@@ -358,7 +358,6 @@
   .pf-count { font-size: .75rem; font-weight: 600; opacity: .6; }
   .pf-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .625rem; }
   @media (min-width: 640px) { .pf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } }
-  @media (min-width: 1024px) { .pf-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .pf-item[hidden] { display: none; }
   .pf-item.pf-in { animation: fadeUp .5s var(--ease-out) both; }
   .pf-tile { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; border-radius: 1.1rem; overflow: hidden; background: #0a1e38; box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 18px 40px -24px rgba(0,0,0,.8); cursor: zoom-in; isolation: isolate; text-align: left; }
@@ -1679,7 +1678,7 @@
   {
     const grid = $('[data-pf-grid]'), items = $$('.pf-item', grid), more = $('[data-pf-more]');
     let filter = 'all', expanded = false;
-    const limit = () => matchMedia('(min-width: 1024px)').matches ? 8 : 6;
+    const limit = () => 6;   // 2 rows of 3 on tablet/desktop, 3 rows of 2 on phones
     const matches = () => items.filter(li => filter === 'all' || li.dataset.cat === filter);
     function layout(animate) {
       const list = matches(), cap = expanded ? Infinity : limit();
