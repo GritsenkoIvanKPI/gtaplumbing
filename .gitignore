@@ -18,3 +18,8 @@ ref.png
 ref2.png
 GTA_Plumbing_Service_Business_Card_*.png
 assets/img/raw/
+
+# browser downloads / archives that land in this folder
+*.crdownload
+*.part
+*.zip
