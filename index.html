@@ -366,9 +366,9 @@
   .ft-head { font-family: Onest, sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: -0.01em; color: #fff; }
 
   /* ---------- portfolio ---------- */
-  .pf-chips { display: flex; gap: .5rem; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding: .25rem 1.25rem; scroll-padding-inline: 1.25rem; }
-  .pf-chips::-webkit-scrollbar { display: none; }
-  @media (min-width: 768px) { .pf-chips { flex-wrap: wrap; overflow: visible; margin-inline: 0; padding-inline: 0; } }
+  /* filters wrap onto several lines: every option visible, nothing hidden off-screen */
+  .pf-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+  @media (max-width: 639px) { .pf-chips .pf-chip { min-height: 2.5rem; padding: 0 .85rem; font-size: .86rem; } }
   .pf-chip { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 1rem; border-radius: 999px; font-family: Onest, sans-serif; font-size: .9rem; font-weight: 600; color: #c9d5e4; background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset; transition: transform .4s var(--ease-spring); }
   .pf-chip:hover { color: #fff; transform: translateY(-1px); }
   .pf-chip:active { transform: scale(.96); }
@@ -775,12 +775,13 @@
       <!-- CTA card -->
       <div class="reveal [--d:.08s] sm:col-span-2 relative overflow-hidden rounded-[1.5rem] dark-surface grain p-7 md:p-10 flex flex-col justify-between min-h-[22rem] elev-2">
         <div>
-          <h3 class="h-lg text-[1.85rem] min-[360px]:text-[2.2rem] md:text-[2.8rem] text-white">If it's plumbing, <span class="accent accent-light">call&nbsp;us.</span></h3>
-          <p class="mt-4 max-w-[28rem] text-[15.5px] text-[#b7c4d6]">Shut-off valves, water hammer, low pressure, caulking and everything in between. One $179 service call covers travel and the first hour.</p>
+          <h3 class="h-lg text-[1.75rem] min-[360px]:text-[2rem] md:text-[2.5rem] text-white" data-tight>Need&nbsp;a&nbsp;Reliable Plumber?&nbsp;<span class="accent accent-light">We’re Ready&nbsp;to&nbsp;Help</span></h3>
+          <p class="mt-4 max-w-[34rem] text-[15.5px] text-[#b7c4d6]">From urgent plumbing issues to planned repairs, installations and renovations, our team provides dependable service, clear communication and upfront pricing for homes, condominiums and commercial properties across the GTA.</p>
+          <p class="mt-3 max-w-[34rem] text-[15.5px] text-white">Standard weekday service calls start at $179 + HST, including travel and the first hour of labour.</p>
         </div>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="tel:+14165657698" class="btn btn-primary h-12 px-6 text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(416) 565-7698</a>
-          <a href="#prices" class="btn btn-ghost h-12 px-6 text-[15px]">See all prices</a>
+          <a href="tel:+14165657698" class="btn btn-primary h-12 px-6 text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (416) 565-7698</a>
+          <a href="#prices" class="btn btn-ghost h-12 px-6 text-[15px]">View Our Pricing</a>
         </div>
       </div>
     </div>
@@ -1000,8 +1001,8 @@
       <div class="mt-6 grid lg:grid-cols-[1fr_20rem] gap-4 items-start">
         <div class="min-w-0 elev-1 rounded-[1.5rem] px-6 md:px-9 py-4 md:py-5" role="tabpanel" data-price-panel aria-live="polite"></div>
         <aside class="dark-surface grain rounded-[1.5rem] p-7 overflow-hidden elev-2 lg:sticky lg:top-28">
-          <p class="h-md text-white text-[1.3rem] min-[400px]:text-[1.45rem]" data-tight>Get&nbsp;a&nbsp;Personalized Quote</p>
-          <p class="mt-3 text-[15px] text-[#b7c4d6]">Contact us to discuss your plumbing needs and receive a service estimate.</p>
+          <p class="h-md text-white text-[1.3rem] min-[400px]:text-[1.45rem]" data-tight>Know&nbsp;Your&nbsp;Costs Before&nbsp;We&nbsp;Arrive.</p>
+          <p class="mt-3 text-[15px] text-[#b7c4d6]">Tell us what you need, and we’ll provide an upfront estimate.</p>
           <div class="mt-6 grid gap-2.5">
             <a href="#request" class="btn btn-primary h-12 text-[15px]">Request a Quote</a>
             <a href="tel:+14165657698" class="btn btn-ghost h-12 text-[15px]">Call (416) 565-7698</a>
