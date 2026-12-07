@@ -53,7 +53,7 @@
   "email": "info@gta-plumbing.com",
   "priceRange": "$$",
   "currenciesAccepted": "CAD",
-  "paymentAccepted": "Cash, Interac e-Transfer, Debit, Credit card",
+  "paymentAccepted": "Debit, Interac e-Transfer, Cash, Credit card",
   "foundingDate": "2017",
   "address": { "@type": "PostalAddress", "addressLocality": "Toronto", "addressRegion": "ON", "addressCountry": "CA" },
   "areaServed": [
@@ -349,7 +349,12 @@
   .faq details[open] .answer { animation: fadeUp .5s var(--ease-out) both; }
 
   /* ---------- text-update additions ---------- */
-  .pay-chip { padding: .45rem .85rem; border-radius: 999px; background: #eef2f7; font-weight: 500; }
+  .pay-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
+  /* two columns only where each tile is wide enough for "Interac e-Transfer" on one line */
+  @media (min-width: 480px) and (max-width: 1023px), (min-width: 1200px) { .pay-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .pay-tile { display: flex; align-items: center; gap: .65rem; min-height: 3.5rem; padding: .7rem .85rem; border-radius: .9rem; background: #f2f5f8; box-shadow: 0 0 0 1px rgba(11,22,40,.06) inset; font-size: .92rem; font-weight: 600; line-height: 1.25; color: #0b1628; }
+  .pay-tile svg { flex: none; color: #0078c8; }
+  .pay-tile span { min-width: 0; }
   .stat-tile { padding: 1.25rem; border-radius: 1.1rem; background: rgba(255,255,255,.05); box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset; }
   @media (min-width: 640px) { .stat-tile { padding: 1.5rem; } }
   .stat-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-bottom: .45rem; border-radius: .8rem; color: #7fcdf3; background: rgba(0,146,217,.15); box-shadow: 0 0 0 1px rgba(56,178,236,.25) inset; }
@@ -494,7 +499,7 @@
       <span class="live-dot" data-status-dot></span>
       <span class="text-white font-medium hidden sm:inline" data-status-text>Emergency calls answered 24/7</span><span class="text-white font-medium sm:hidden" data-status-short>Emergency line open 24/7</span>
       <span class="hidden lg:inline text-white/15">|</span>
-      <span class="hidden lg:inline truncate">Work supervised by a licensed plumber · Insured · WSIB</span>
+      <span class="hidden lg:inline truncate">Certified plumbing professionals · Insured · WSIB</span>
     </div>
     <div class="flex items-center gap-5 shrink-0">
       <div class="hidden sm:flex items-center gap-1 font-display text-[12px] font-semibold tracking-wide" aria-label="Language">
@@ -516,7 +521,7 @@
     </a>
     <nav class="hidden xl:flex items-center gap-6" aria-label="Main">
       <a class="nav-link" href="#services">Services</a>
-      <a class="nav-link" href="#projects">Projects</a>
+      <a class="nav-link" href="#projects">Project Portfolio</a>
       <a class="nav-link" href="#prices">Prices</a>
       <a class="nav-link" href="#about">About</a>
       <a class="nav-link" href="#reviews">Reviews</a>
@@ -528,7 +533,7 @@
         <span class="icon-btn group-hover:scale-105">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
         </span>
-        <span class="hidden xl:block leading-tight">
+        <span class="hidden min-[1400px]:block leading-tight whitespace-nowrap">
           <span class="block font-display font-bold text-white text-[17px] tracking-tight">(416) 565-7698</span>
         </span>
       </a>
@@ -552,7 +557,7 @@
     </div>
     <nav class="mm-nav font-display font-bold tracking-tight text-white" aria-label="Mobile">
       <a class="m-link" href="#services">Services</a>
-      <a class="m-link" href="#projects">Projects</a>
+      <a class="m-link" href="#projects">Project Portfolio</a>
       <a class="m-link" href="#prices">Prices</a>
       <a class="m-link" href="#about">About us</a>
       <a class="m-link" href="#reviews">Reviews</a>
@@ -627,7 +632,7 @@
       </p>
 
       <div class="hero-in [--d:.42s] mt-9 pt-7 border-t border-white/10 flex flex-wrap gap-x-7 gap-y-3 text-[14px] text-[#c9d5e4]">
-        <div class="flex items-center gap-2.5"><svg class="text-water-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Plumbing Industry Experience Since 2017</div>
+        <div class="flex items-center gap-2.5"><svg class="text-water-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>Professional Plumbing Experience Since 2017</div>
         <div class="flex items-center gap-2.5"><svg class="text-water-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Fully Insured &amp; WSIB Covered</div>
         <div class="flex items-center gap-2.5"><svg class="text-water-400 shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>Upfront, Transparent Pricing</div>
       </div>
@@ -681,7 +686,7 @@
         <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Vaughan</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
         <span>Price approved before work starts</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
         <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Brampton</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span>Cash · e-Transfer · Debit · Credit</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>Debit · e-Transfer · Cash · Credit</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
         <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Markham</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
         <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Richmond Hill</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
         <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Oakville</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
@@ -734,7 +739,7 @@
         <div class="media"><img src="assets/img/svc-drain.webp" alt="Sewer camera inspection of a basement floor drain" loading="lazy" width="760" height="1017"><div class="tint"></div><div class="fade"></div></div>
         <div class="absolute top-5 left-6 right-5 flex items-center justify-end"><span class="go"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
         <h3 class="h-md text-[1.55rem] xl:text-[1.4rem]" data-tight>Drain &amp;&nbsp;Sewer Services</h3>
-        <p class="more mt-2 text-[14.5px] xl:text-[13.5px] leading-relaxed text-white/85">Professional drain cleaning, blockage removal, sewer line cleaning, hydro jetting, camera inspections and tree root removal to restore proper drainage.</p>
+        <p class="more mt-2 text-[14.5px] xl:text-[13.5px] leading-relaxed text-white/85">Professional drain cleaning, blockage removal, sewer line cleaning, high-pressure hydro jetting, sewer camera inspections and tree root removal from sewer lines to restore proper flow and drainage.</p>
       </a>
 
       <!-- 04 Kitchen / general -->
@@ -793,12 +798,13 @@
 ========================================================== -->
 <section id="projects" class="dark-surface grain overflow-hidden py-24 md:py-32">
   <div class="mx-auto max-w-site px-5 md:px-8">
-    <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-8 lg:gap-16 items-end">
+    <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-8 lg:gap-16 items-start">
       <div class="reveal">
-        <h2 class="h-lg text-white text-[calc((100vw-40px)/12.6)] sm:text-[2.7rem] lg:text-[2.35rem] xl:text-[2.95rem]">Quality&nbsp;Workmanship. <span class="accent accent-light">Proven&nbsp;Results.</span></h2>
+        <h2 class="h-lg text-white text-[calc((100vw-40px)/12.6)] sm:text-[2.7rem] lg:text-[2.35rem] xl:text-[2.95rem]">Quality&nbsp;Workmanship. <span class="accent accent-light">Proven&nbsp;Experience.</span></h2>
       </div>
       <div class="reveal [--d:.1s] max-w-[34rem] lg:justify-self-end">
-        <p class="text-[#b7c4d6] text-[1.08rem]">Explore our recent plumbing and renovation projects across Toronto and the GTA. From everyday plumbing repairs and fixture installations to complete bathroom renovations and commercial projects, our work reflects our commitment to quality, precision and attention to detail.</p>
+        <p class="text-[#b7c4d6] text-[1.08rem]">Explore a selection of plumbing and renovation projects showcasing the hands-on experience, technical skills and craftsmanship of our team members.</p>
+        <p class="mt-3 text-[#b7c4d6] text-[1.08rem]">From everyday plumbing repairs and fixture installations to complete bathroom renovations and commercial projects, this portfolio reflects the professional experience gained throughout our team members’ careers, including projects completed prior to the establishment of GTA Plumbing Service.</p>
         <p class="mt-3 text-[14.5px] text-fog">Select any photo to view the project in more detail.</p>
       </div>
     </div>
@@ -973,9 +979,13 @@
         </div>
         <div class="mt-auto pt-7">
           <p class="border-t border-ink/10 pt-6 font-display font-bold tracking-tight text-[1.05rem]">Accepted Payment Methods</p>
-          <ul class="mt-3 flex flex-wrap gap-2 text-[14px] text-ink">
-            <li class="pay-chip">Cash</li><li class="pay-chip">Interac e-Transfer</li><li class="pay-chip">Debit</li><li class="pay-chip">Credit Card</li>
+          <ul class="pay-grid mt-4">
+            <li class="pay-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 9.5h19"/><rect x="15" y="13" width="3.5" height="2.5" rx=".6"/></svg><span>Debit Card</span></li>
+            <li class="pay-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg><span data-tight>Interac e‑Transfer</span></li>
+            <li class="pay-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></svg><span>Cash</span></li>
+            <li class="pay-tile"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h3"/></svg><span>Credit Card</span></li>
           </ul>
+          <p class="mt-4 text-[13.5px] text-ink-mute">Professional invoices and payment receipts provided for all services.</p>
         </div>
       </div>
     </div>
@@ -1034,14 +1044,14 @@
         </div>
       </div>
       <div class="mt-7 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Powder room</p><p class="mt-3 flex items-baseline gap-2"><span class="text-[13px] text-ink-mute">from</span><span class="h-lg text-[2.4rem]">$6,000</span></p><p class="mt-3 text-[14.5px] text-ink-soft">Toilet, vanity and finishes for a small two-piece room.</p></article>
-        <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Standard bathroom</p><p class="mt-3 flex items-baseline gap-2"><span class="text-[13px] text-ink-mute">from</span><span class="h-lg text-[2.4rem]">$15,000</span></p><p class="mt-3 text-[14.5px] text-ink-soft">A complete renovation of a typical full bathroom.</p></article>
-        <article class="rate elev-1 p-7 ring-2 ring-water-600"><p class="text-[13px] font-semibold text-water-700">Mid-range bathroom</p><p class="mt-3 flex items-baseline gap-2"><span class="text-[13px] text-ink-mute">from</span><span class="h-lg text-[2.4rem]">$25,000</span></p><p class="mt-3 text-[14.5px] text-ink-soft">Upgraded finishes, fixtures and layout improvements.</p></article>
-        <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Premium bathroom / ensuite</p><p class="mt-3 flex items-baseline gap-2"><span class="text-[13px] text-ink-mute">from</span><span class="h-lg text-[2.4rem]">$35,000</span></p><p class="mt-3 text-[14.5px] text-ink-soft">High-end materials, custom showers and premium fixtures.</p></article>
+        <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Powder room</p><p class="mt-3"><span class="h-lg text-[2.4rem]">By quote</span></p><p class="mt-3 text-[14.5px] text-ink-soft">Toilet, vanity and finishes for a small two-piece room.</p></article>
+        <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Standard bathroom</p><p class="mt-3"><span class="h-lg text-[2.4rem]">By quote</span></p><p class="mt-3 text-[14.5px] text-ink-soft">A complete renovation of a typical full bathroom.</p></article>
+        <article class="rate elev-1 p-7 ring-2 ring-water-600"><p class="text-[13px] font-semibold text-water-700">Mid-range bathroom</p><p class="mt-3"><span class="h-lg text-[2.4rem]">By quote</span></p><p class="mt-3 text-[14.5px] text-ink-soft">Upgraded finishes, fixtures and layout improvements.</p></article>
+        <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Premium bathroom / ensuite</p><p class="mt-3"><span class="h-lg text-[2.4rem]">By quote</span></p><p class="mt-3 text-[14.5px] text-ink-soft">High-end materials, custom showers and premium fixtures.</p></article>
         <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Custom ensuite</p><p class="mt-3"><span class="h-lg text-[2.4rem]">By quote</span></p><p class="mt-3 text-[14.5px] text-ink-soft">A one-off design built around your space.</p></article>
         <article class="rate elev-1 p-7"><p class="text-[13px] font-semibold text-ink-mute">Full turnkey renovation</p><p class="mt-3"><span class="h-lg text-[2.4rem]">By quote</span></p><p class="mt-3 text-[14.5px] text-ink-soft">Demolition to final finish, coordinated end to end.</p></article>
       </div>
-      <p class="mt-4 text-[13.5px] text-ink-mute">Starting project budgets, before HST. The final price is set after an on-site assessment, once scope, materials, fixtures and trades are agreed.</p>
+      <p class="mt-4 text-[13.5px] text-ink-mute">Every renovation is quoted individually after an on-site assessment, once scope, materials, fixtures and trades are agreed.</p>
     </div>
   </div>
 </section>
@@ -1079,8 +1089,8 @@
     <div class="mt-24 grid xl:grid-cols-3 gap-px rounded-[1.5rem] overflow-hidden bg-white/10 border border-white/10">
       <div class="reveal bg-night-900/90 p-6 min-[360px]:p-8">
         <span class="grid place-items-center w-11 h-11 rounded-xl bg-water-600/15 text-water-300 ring-1 ring-water-400/25"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></span>
-        <h3 class="h-md text-white text-[1.25rem] mt-6" data-tight>Licensed Plumbing&nbsp;Supervision</h3>
-        <p class="text-[14.5px] text-[#a9b8cb] mt-2">All plumbing work is supervised by a licensed plumber. Credentials are available upon request.</p>
+        <h3 class="h-md text-white text-[1.25rem] mt-6" data-tight>Certified Plumbing&nbsp;Professionals</h3>
+        <p class="text-[14.5px] text-[#a9b8cb] mt-2">We work with certified plumbing professionals to ensure regulated plumbing services are performed in accordance with Ontario’s trade requirements.</p>
       </div>
       <div class="reveal [--d:.06s] bg-night-900/90 p-6 min-[360px]:p-8">
         <span class="grid place-items-center w-11 h-11 rounded-xl bg-water-600/15 text-water-300 ring-1 ring-water-400/25"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v7a2 2 0 0 1-4 0"/></svg></span>
@@ -1096,26 +1106,12 @@
 
     <!-- suppliers -->
     <div class="reveal mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <h3 class="h-md text-white text-[1.7rem] md:text-[2rem]">Quality Materials <span class="accent accent-light">&amp;&nbsp;Workmanship</span></h3>
         </div>
         <p class="text-[14.5px] text-fog max-w-[26rem]">We use professional-grade materials and quality fixtures from trusted suppliers.</p>
       </div>
-      <ul class="mt-10 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-px rounded-[1.25rem] overflow-hidden bg-white/10 border border-white/10 font-display font-bold tracking-tight text-[.8rem] min-[360px]:text-[.9rem] sm:text-[1.02rem] text-[#c9d5e4]">
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">Noble</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">The Home Depot</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">NEXT Supply</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">RONA</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">EMCO</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">Marks Supply</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">Crane Supply</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">CB Supplies</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">Desco</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">PHI Supplies</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">Sherwood Plumbing</li>
-        <li class="bg-night-950/90 h-20 grid place-items-center text-center px-1.5 min-[360px]:px-3">Ponte Plumbing</li>
-      </ul>
     </div>
   </div>
 </section>
@@ -1212,10 +1208,6 @@
         <div class="answer pb-7 pr-2 sm:pr-14 text-ink-soft text-[15.5px]">Our regular service call starts at $179, including travel and the first hour of labour (Monday – Friday, 7 AM – 6 PM). Evening and late emergency service calls have different rates. Additional labour is charged according to our <a class="link-u text-water-700" href="#prices">published pricing</a>.</div>
       </details>
       <details name="faq" class="border-b border-ink/10">
-        <summary class="flex items-center justify-between gap-6 py-6"><span class="h-md text-[1.15rem] md:text-[1.25rem]">Is your work supervised by a licensed plumber?</span><span class="pm relative"><span class="pm-bg"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <div class="answer pb-7 pr-2 sm:pr-14 text-ink-soft text-[15.5px]">Yes. Our plumbing work is supervised by a qualified, licensed plumber. We are committed to providing safe, professional and reliable plumbing services. Licence details are available upon request.</div>
-      </details>
-      <details name="faq" class="border-b border-ink/10">
         <summary class="flex items-center justify-between gap-6 py-6"><span class="h-md text-[1.15rem] md:text-[1.25rem]">Do you provide plumbing materials and parts?</span><span class="pm relative"><span class="pm-bg"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
         <div class="answer pb-7 pr-2 sm:pr-14 text-ink-soft text-[15.5px]">Yes. We can supply all necessary plumbing materials and parts. Customers may also choose to provide their own materials. All material costs are discussed and approved before work begins.</div>
       </details>
@@ -1225,7 +1217,7 @@
       </details>
       <details name="faq" class="border-b border-ink/10">
         <summary class="flex items-center justify-between gap-6 py-6"><span class="h-md text-[1.15rem] md:text-[1.25rem]">How can I pay?</span><span class="pm relative"><span class="pm-bg"></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></summary>
-        <div class="answer pb-7 pr-2 sm:pr-14 text-ink-soft text-[15.5px]">Cash, Interac e-Transfer, debit or credit card. Applicable HST is charged and invoiced regardless of the payment method.</div>
+        <div class="answer pb-7 pr-2 sm:pr-14 text-ink-soft text-[15.5px]">Debit, Interac e-Transfer, cash or credit card. Applicable HST is charged and invoiced regardless of the payment method.</div>
       </details>
     </div>
   </div>
@@ -1348,7 +1340,7 @@
   <button type="button" class="close close-light" aria-label="Close" data-price-close><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <form class="relative p-5 sm:p-7" novalidate data-price-form>
     <h2 id="price-modal-title" class="h-md text-[1.3rem] sm:text-[1.5rem] pr-12" data-pm-title></h2>
-    <p class="mt-1.5 text-[14px] text-ink-soft"><span class="font-display font-bold text-ink" data-pm-price></span> <span class="text-ink-mute">+ HST · price confirmed before work starts</span></p>
+    <p class="mt-1.5 text-[14px] text-ink-soft"><span class="font-display font-bold text-ink" data-pm-price></span> <span class="text-ink-mute" data-pm-suffix>+ HST · price confirmed before work starts</span></p>
     <input type="hidden" name="service" data-pm-service>
     <input type="hidden" name="urgency" value="Not specified">
     <div class="mt-5 grid grid-cols-2 gap-2.5">
@@ -1422,7 +1414,7 @@
         <ul class="mt-4 grid grid-cols-2 md:grid-cols-1 gap-y-2.5 gap-x-6 text-[14.5px] text-[#c9d5e4]">
           <li><a class="link-u font-normal" href="#services">Our Services</a></li>
           <li><a class="link-u font-normal" href="#prices">Pricing</a></li>
-          <li><a class="link-u font-normal" href="#projects">Our Projects</a></li>
+          <li><a class="link-u font-normal" href="#projects">Project Portfolio</a></li>
           <li><a class="link-u font-normal" href="#about">About Us</a></li>
           <li><a class="link-u font-normal" href="#reviews">Customer Reviews</a></li>
           <li><a class="link-u font-normal" href="#faq">FAQ</a></li>
@@ -1596,11 +1588,11 @@
     { id: 'caulking', name: 'Caulking', fixed: true, note: 'Includes removing old caulk, cleaning and prepping the surface, and applying new sanitary silicone. Hidden waterproofing, substrate damage and the cause of a leak are assessed separately.', items: [
       ['Bathroom sink caulking replacement', 149], ['Bathtub caulking replacement', 179], ['Shower glass silicone replacement', 179], ['Kitchen sink caulking replacement', 179],
       ['Shower caulking replacement', 199], ['Full shower silicone replacement', 249], ['Full bathroom caulking replacement', 299]] },
-    { id: 'renovation', name: 'Renovations', items: [
-      ['Bathroom plumbing renovation', Q], ['Bathroom demolition', Q], ['Plumbing rough-in', 1500], ['Bathtub replacement', 1200], ['Walk-in shower installation', Q],
-      ['Tub-to-shower conversion', 4500], ['Shower-to-tub conversion', 3500], ['Shower renovation', 2500], ['Shower waterproofing', 1200], ['Bathroom tile installation', Q],
-      ['Vanity installation', 300], ['Bathroom flooring installation', Q], ['Shower valve relocation', 650], ['Water line relocation', 350], ['Drain relocation', 500],
-      ['Toilet relocation', Q], ['Glass shower enclosure installation', 800], ['Shower niche installation', 500]] }
+    { id: 'renovation', name: 'Renovations', note: 'All renovation work is quoted individually after an on-site assessment, once scope, materials and fixtures are agreed.', items: [
+      ['Bathroom plumbing renovation', Q], ['Bathroom demolition', Q], ['Plumbing rough-in', Q], ['Bathtub replacement', Q], ['Walk-in shower installation', Q],
+      ['Tub-to-shower conversion', Q], ['Shower-to-tub conversion', Q], ['Shower renovation', Q], ['Shower waterproofing', Q], ['Bathroom tile installation', Q],
+      ['Vanity installation', Q], ['Bathroom flooring installation', Q], ['Shower valve relocation', Q], ['Water line relocation', Q], ['Drain relocation', Q],
+      ['Toilet relocation', Q], ['Glass shower enclosure installation', Q], ['Shower niche installation', Q]] }
   ];
   const tabsEl = $('[data-price-tabs]'), panel = $('[data-price-panel]'), search = $('[data-price-search]');
   let activeCat = PRICES[0].id;
@@ -1790,6 +1782,7 @@
     pOk.classList.add('opacity-0', 'pointer-events-none');
     $('[data-pm-title]', pModal).textContent = label;
     $('[data-pm-price]', pModal).textContent = price;
+    $('[data-pm-suffix]', pModal).textContent = /\$/.test(price) ? '+ HST · price confirmed before work starts' : '· price confirmed after an on-site assessment';
     $('[data-pm-service]', pModal).value = `${cat}: ${label}`;
     $('[data-pm-message]', pModal).value = `I'd like a price for: ${label} (${price}).`;
     pModal.showModal(); document.documentElement.classList.add('modal-open');
