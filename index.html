@@ -348,6 +348,9 @@
   .faq details[open] .pm svg { transform: rotate(45deg); }
   .faq details[open] .answer { animation: fadeUp .5s var(--ease-out) both; }
 
+  /* emergency steps panel: red accents to match the emergency call button */
+  .emg-panel { box-shadow: 0 0 0 1px rgba(255,90,99,.32) inset; background-image: radial-gradient(80% 60% at 0% 0%, rgba(218,20,31,.16), transparent 70%); }
+
   /* ---------- text-update additions ---------- */
   .pay-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: .5rem; }
   /* two columns only where each tile is wide enough for "Interac e-Transfer" on one line */
@@ -678,19 +681,12 @@
   <div class="ticker-wrap relative bg-water-600 text-white overflow-hidden border-y border-white/10" aria-hidden="true">
     <div class="ticker py-5 md:py-6 font-display text-[1.25rem] md:text-[1.5rem] font-bold tracking-tight whitespace-nowrap" data-ticker>
       <div class="flex items-center gap-8 md:gap-10 pr-8 md:pr-10">
-        <span>24/7 emergency line</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Toronto</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span>$179 service call incl. first hour</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Mississauga</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span>Condo &amp; commercial buildings</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Vaughan</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span>Price approved before work starts</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Brampton</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span>Debit · e-Transfer · Cash · Credit</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Markham</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Richmond Hill</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Oakville</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
-        <span class="accent font-normal text-[1.45rem] md:text-[1.75rem]">Pickering</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>A Decade of Plumbing Industry Experience</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>24/7 Customer Support</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>7 Days a Week</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>A Decade of Plumbing Industry Experience</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>24/7 Customer Support</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        <span>7 Days a Week</span><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" class="opacity-60"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
       </div>
     </div>
   </div>
@@ -862,19 +858,19 @@
         <p class="mt-5 text-[13px] text-fog">On-site service daily: 7 AM – Midnight. Arrival time confirmed by phone.</p>
       </div>
       <div class="relative px-3 pb-3 sm:p-12 lg:p-14 lg:pl-4">
-        <div class="glass rounded-[1.5rem] p-5 sm:p-8">
-          <p class="font-display font-semibold text-white text-[1.2rem] tracking-tight">What to Do While You Wait</p>
+        <div class="glass emg-panel rounded-[1.5rem] p-5 sm:p-8">
+          <p class="flex items-center gap-3 font-display font-semibold text-white text-[1.2rem] tracking-tight"><span class="grid place-items-center w-8 h-8 rounded-full bg-maple text-white shrink-0" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg></span>What to Do While You Wait</p>
           <ol class="mt-6 space-y-6">
             <li class="flex gap-3 sm:gap-4">
-              <span class="accent text-[2rem] leading-none text-water-300 w-6 sm:w-8 shrink-0">1</span>
+              <span class="accent text-[2rem] leading-none text-[#ff6b73] w-6 sm:w-8 shrink-0">1</span>
               <div><p class="font-display font-semibold text-white text-[1.05rem] tracking-tight">Shut Off the Water Supply</p><p class="text-[14.5px] text-[#a9b8cb] mt-1">If safe, turn off the main water valve to prevent further damage.</p></div>
             </li>
             <li class="flex gap-3 sm:gap-4">
-              <span class="accent text-[2rem] leading-none text-water-300 w-6 sm:w-8 shrink-0">2</span>
+              <span class="accent text-[2rem] leading-none text-[#ff6b73] w-6 sm:w-8 shrink-0">2</span>
               <div><p class="font-display font-semibold text-white text-[1.05rem] tracking-tight">Stay Safe</p><p class="text-[14.5px] text-[#a9b8cb] mt-1">Avoid flooded areas near electrical outlets, appliances and panels.</p></div>
             </li>
             <li class="flex gap-3 sm:gap-4">
-              <span class="accent text-[2rem] leading-none text-water-300 w-6 sm:w-8 shrink-0">3</span>
+              <span class="accent text-[2rem] leading-none text-[#ff6b73] w-6 sm:w-8 shrink-0">3</span>
               <div><p class="font-display font-semibold text-white text-[1.05rem] tracking-tight">Document the Damage</p><p class="text-[14.5px] text-[#a9b8cb] mt-1">Take photos for insurance purposes when safe. If you live in a condo, notify property management.</p></div>
             </li>
           </ol>
