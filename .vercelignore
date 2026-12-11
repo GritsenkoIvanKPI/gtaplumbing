@@ -32,3 +32,12 @@ README.md
 Реновация
 Комерция 
 Реновация 2
+
+# Tailwind build input (compiled output assets/css/tw.css is deployed)
+tailwind.config.cjs
+
+# archives and scratch folders
+*.zip
+*.crdownload
+portfolio.zip
+безіменна папка

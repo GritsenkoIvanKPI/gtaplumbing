@@ -22,8 +22,12 @@ Single-page static site (no build step): `index.html` + `assets/`.
 ## Local development
 
 ```
-npm install            # puppeteer, used only by the QA tools
+npm install            # puppeteer (QA tools) and tailwindcss (CSS build)
+npm run build:css      # rebuild assets/css/tw.css after changing any Tailwind class in index.html
 node serve.mjs         # http://localhost:3007
 node tools/check-mobile.mjs   # mobile layout audit (overlaps, clipping, tap targets)
 node tools/check-lines.mjs    # line-break audit (single-word lines, hanging short words)
 ```
+
+Styles: Tailwind is compiled to `assets/css/tw.css` (config in `tailwind.config.cjs`) instead of the CDN.
+The compiled file is committed and deployed as-is, so run `npm run build:css` before every push that touches classes.
