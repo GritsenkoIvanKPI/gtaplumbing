@@ -1483,7 +1483,7 @@
         <label class="field sm:col-span-2"><span>Full Name</span><input class="input" name="name" autocomplete="name" required placeholder="Enter your name"><small class="err">Please enter your name.</small></label>
         <label class="field"><span>Phone Number</span><input class="input" name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="(416) 000-0000"><small class="err">Please enter a 10-digit phone number.</small></label>
         <label class="field"><span>Email Address</span><input class="input" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com"><small class="err">Please enter a valid email address.</small></label>
-        <label class="field sm:col-span-2"><span>Service or Project Details</span><textarea class="input min-h-[6.5rem] resize-y" name="message" rows="3" required placeholder="Briefly describe your plumbing or renovation needs."></textarea><small class="err">Please add a few words about the problem.</small></label>
+        <label class="field sm:col-span-2"><span>Service or Project Details (Optional)</span><textarea class="input min-h-[6.5rem] resize-y" name="message" rows="3" placeholder="Briefly describe your plumbing or renovation needs."></textarea></label>
         <div class="field sm:col-span-2">
           <span id="photos-label">Upload Photos (Optional)</span>
           <p class="text-[13px] text-ink-mute -mt-1 mb-2.5" id="photos-hint">Attach photos of your plumbing issue or renovation project to help us provide a more accurate estimate.</p>
@@ -1900,8 +1900,7 @@
   const validators = {
     name: v => v.trim().length > 1,
     phone: v => v.replace(/\D/g, '').length >= 10,
-    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
-    message: v => v.trim().length > 2
+    email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())
   };
   const check = el => { const ok = validators[el.name] ? validators[el.name](el.value) : true; el.classList.toggle('is-invalid', !ok); el.setAttribute('aria-invalid', !ok); return ok; };
   const validate = (f, names) => { const bad = names.map(n => f.elements[n]).filter(el => !check(el)); if (bad.length) bad[0].focus(); return !bad.length; };
